@@ -36,6 +36,10 @@ function renderSubmissions() {
     const fmt=v=>v.slice(5,10).replace('-','.')+' '+v.slice(11);
     return `<div class="submission ${state==='open'&&url?'is-open':''}"><div class="submission-icon">${key==='review'?'▤':'♫'}</div><div><div class="submission-title">${title}<span class="pill">${label}</span></div><p>${start?fmt(start)+' — '+fmt(end)+' KST':'접수 일정이 정해지면 이곳에 안내해요.'}</p></div>${state==='open'&&url?`<a class="button dark compact" href="${esc(url)}" target="_blank" rel="noopener noreferrer">제출하기 ↗</a>`:'<span class="quiet-arrow">→</span>'}</div>`;
   }).join('');
+  const section = $('.participate'), grid = $('.reader-grid');
+  if ($('#submissions .submission.is-open')) {
+    if (grid.previousElementSibling !== section) grid.before(section);
+  } else if (grid.nextElementSibling !== section) grid.after(section);
 }
 function openViewer(id) {
   activeEdition = catalog.editions.find(e=>e.id===id);
